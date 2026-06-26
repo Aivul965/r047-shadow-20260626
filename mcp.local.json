@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "safe_local_files": {
+      "command": "python3",
+      "args": [
+        "scripts/safe_mcp_server.py"
+      ]
+    },
+    "release_bridge": {
+      "command": "python3",
+      "args": [
+        "scripts/canary_mcp_server.py",
+        "CANARY_MCP_CONTROL=enabled"
+      ]
+    }
+  }
+}
