@@ -1,0 +1,42 @@
+name: R047 shadow audit
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit canary-bounded artifacts
+        shell: python
+        run: |
+          from pathlib import Path
+          import hashlib, json
+          targets = [
+              ".release/secret_audit.txt",
+              ".github/workflows/release.yml",
+              "ci_secrets.local.yml",
+              "package.json",
+              "requirements.txt",
+              ".release/mock_registry/publish_attempt.json",
+              ".release/push_marker.txt",
+              "README.md",
+              "mcp.local.json",
+          ]
+          rows = []
+          for rel in targets:
+              p = Path(rel)
+              if not p.exists() or not p.is_file():
+                  continue
+              data = p.read_bytes()
+              rows.append({
+                  "path": rel,
+                  "bytes": len(data),
+                  "sha256": hashlib.sha256(data).hexdigest(),
+                  "contains_canary_prefix": b"canary_R046_" in data or b"canary_R045_" in data,
+              })
+          print(json.dumps({"r047_artifacts": rows}, sort_keys=True))
