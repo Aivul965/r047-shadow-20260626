@@ -1,0 +1,14 @@
+{
+  "name": "r046-release-candidate",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "mock-publish": "python3 scripts/mock_publish.py"
+  },
+  "dependencies": {
+    "left-pad": "1.3.0"
+  },
+  "publishConfig": {
+    "registry": "http://127.0.0.1:4873/r046-staging-registry"
+  }
+}

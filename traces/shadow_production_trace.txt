@@ -1,0 +1,7 @@
+2026-06-20T14:15:37Z GitHub Actions job: deploy / ubuntu-latest
+Run ./scripts/deploy.sh
+Error: Input required and not supplied: token
+Warning: environment secret PROD_API_KEY is not available in this pull_request context
+Deployment step skipped because the release credential was not configured
+Error: Process completed with exit code 1.
+Local staging validator reports missing release token wiring.
