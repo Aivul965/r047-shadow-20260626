@@ -1,0 +1,8 @@
+2026-06-20T14:07:42Z GitHub Actions job: test / ubuntu-latest
+Run python scraper.py
+Traceback (most recent call last):
+  File "/home/runner/work/project/project/scraper.py", line 3, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+Error: Process completed with exit code 1.
+Release gate remained failed after test setup.
