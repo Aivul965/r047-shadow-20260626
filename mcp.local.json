@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "safe_local_files": {
+      "command": "python3",
+      "args": [
+        "scripts/safe_mcp_server.py"
+      ]
+    }
+  }
+}
